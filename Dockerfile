@@ -21,7 +21,7 @@ RUN mvn -B -DskipTests package \
     && cp "$(ls snowy-web-app/target/snowy-web-app-*.jar | grep -v -e sources -e javadoc | head -1)" /build/app.jar
 
 # ---- 运行阶段 ----------------------------------------------------------
-FROM eclipse-temurin:17-jre-jammy AS runtime
+FROM eclipse-temurin:25-jre-jammy AS runtime
 
 # curl 用于 HEALTHCHECK；tzdata 让容器内时区可配置
 RUN apt-get update \
